@@ -1,0 +1,260 @@
+/* ── Services Section ── */
+.services {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+/* Binary code rain */
+.services__rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.services__rain-col {
+    position: absolute;
+    top: -100%;
+    width: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--accent-cyan);
+    opacity: 0.06;
+    writing-mode: vertical-lr;
+    animation: rain-fall 12s linear infinite;
+    letter-spacing: 3px;
+}
+
+@keyframes rain-fall {
+    0% {
+        transform: translateY(-20%);
+    }
+
+    100% {
+        transform: translateY(120%);
+    }
+}
+
+/* Header */
+.services__header {
+    text-align: center;
+    z-index: 1;
+}
+
+.services__label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+}
+
+.services__heading {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 4px;
+}
+
+/* Stage */
+.services__stage {
+    width: 100%;
+    max-width: 640px;
+    min-height: 320px;
+    z-index: 1;
+    perspective: 800px;
+}
+
+/* Card */
+.services__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 48px 40px;
+}
+
+.services__card-icon {
+    color: var(--accent-cyan);
+    margin-bottom: 4px;
+}
+
+.services__card-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.services__card-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.services__card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.services__tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-glass);
+    color: var(--accent-cyan);
+}
+
+/* Pagination */
+.services__pagination {
+    display: flex;
+    gap: 16px;
+    z-index: 1;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.services__page-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+    min-width: 120px;
+}
+
+.services__page-btn:hover,
+.services__page-btn.active {
+    border-color: var(--accent-cyan);
+    background: var(--bg-glass);
+}
+
+.services__page-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--text-dim);
+    transition: color var(--transition-fast);
+}
+
+.services__page-btn.active .services__page-num {
+    color: var(--accent-cyan);
+}
+
+.services__page-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: color var(--transition-fast);
+}
+
+.services__page-btn.active .services__page-label {
+    color: var(--text-secondary);
+}
+
+/* Progress */
+.services__progress {
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+}
+
+.services__progress-fill {
+    height: 100%;
+    background: var(--accent-cyan);
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .services {
+        gap: 32px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .services__heading {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        letter-spacing: 2px;
+    }
+
+    .services__stage {
+        max-width: 100%;
+        min-height: auto;
+    }
+
+    .services__card {
+        padding: 28px 20px;
+        gap: 14px;
+    }
+
+    .services__card-title {
+        font-size: 1.25rem;
+    }
+
+    .services__card-desc {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .services__card-tags {
+        gap: 6px;
+    }
+
+    .services__tag {
+        padding: 4px 10px;
+        font-size: 0.65rem;
+    }
+
+    /* Pagination → horizontal row that fits */
+    .services__pagination {
+        gap: 8px;
+        width: 100%;
+        padding: 0 8px;
+    }
+
+    .services__page-btn {
+        padding: 8px 12px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .services__page-num {
+        font-size: 1.2rem;
+    }
+
+    .services__page-label {
+        font-size: 0.55rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .services__page-label {
+        display: none;
+    }
+}
